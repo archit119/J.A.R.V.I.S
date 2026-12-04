@@ -7,6 +7,7 @@ import myapp.core.ClapListener;
 import myapp.core.CommandDispatcher;
 import myapp.core.ModelInitializer;
 import myapp.output.ConsoleWindow;
+import myapp.output.VolumeMonitor;
 import myapp.skills.MuteUnmuteSkill;
 import myapp.skills.OutputSkill;
 import myapp.skills.Skill;
@@ -30,15 +31,36 @@ public class Main {
         ConsoleWindow console = ConsoleWindow.getInstance();
         console.SetStatus(Status.LISTENING);
 
+        CommandDispatcher commandDispatcher = getCommandDispatcher(console);
+
+        ClapListener clapListener = new ClapListener(commandDispatcher);
+        clapListener.ListenForClaps();
+        
+        ModelInitializer modelInitializer = new ModelInitializer();
+        modelInitializer.InitalizeModel(commandDispatcher);
+    }
+
+    private static CommandDispatcher getCommandDispatcher(ConsoleWindow console) {
         OutputControl outputControl = new OutputControl(console);
         VolumeControl volumeControl = new VolumeControl();
         ScreenControl screenControl = new ScreenControl();
+
+        VolumeMonitor volumeMonitor = new VolumeMonitor(console, volumeControl);
+        volumeMonitor.start();
 
         outputControl.GetDefaultOutputDevice();
         outputControl.InitializeUI();
 
         // all skills here
-        VolumeSkill volumeSkill = new VolumeSkill(volumeControl);
+        ArrayList<Skill> skills = getSkills(volumeMonitor, volumeControl, outputControl);
+
+        return new CommandDispatcher(console, volumeControl, skills, screenControl);
+    }
+
+    private static ArrayList<Skill> getSkills(VolumeMonitor volumeMonitor,
+                                                  VolumeControl volumeControl,
+                                                  OutputControl outputControl) {
+        VolumeSkill volumeSkill = new VolumeSkill(volumeControl, volumeMonitor);
         OutputSkill outputSkill = new OutputSkill(outputControl);
         MuteUnmuteSkill muteUnmuteSkill = new MuteUnmuteSkill(volumeControl);
         // the idea is to loop through all the skills in the list and call canHandle, and if that returns true call handle
@@ -46,13 +68,6 @@ public class Main {
         skills.add(muteUnmuteSkill);
         skills.add(volumeSkill);
         skills.add(outputSkill);
-
-        CommandDispatcher commandDispatcher = new CommandDispatcher(console, volumeControl, skills, screenControl);
-
-        ClapListener clapListener = new ClapListener(commandDispatcher);
-        clapListener.ListenForClaps();
-        
-        ModelInitializer modelInitializer = new ModelInitializer();
-        modelInitializer.InitalizeModel(commandDispatcher);
+        return skills;
     }
 } 

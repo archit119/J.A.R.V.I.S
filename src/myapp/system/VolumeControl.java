@@ -36,7 +36,7 @@ public class VolumeControl {
         Process process = processRunner.BuildProcess(commands);
         int exitCode = process.waitFor();
 
-        return exitCode / 10;
+        return exitCode / 10; // returns the percentage
     }
 
     public void MuteSystem() {

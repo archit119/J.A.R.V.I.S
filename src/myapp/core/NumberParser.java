@@ -58,7 +58,7 @@ public class NumberParser {
         for(int i=0; i < words.length; i++)
         {
             String word = words[i];
-            System.out.println("Looking at " + word + " at position " + i);
+            // System.out.println("Looking at " + word + " at position " + i);
 
             if(NUMBER_MAP.containsKey(word))
             {
@@ -85,7 +85,7 @@ public class NumberParser {
             }
         }
 
-        System.out.println("Words after clean: " + Arrays.toString(words));
+        // System.out.println("Words after clean: " + Arrays.toString(words));
 
         boolean foundNumber = false;
 

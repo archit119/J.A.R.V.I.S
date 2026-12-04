@@ -23,9 +23,6 @@ public class OutputControl {
 
     ConsoleWindow consoleWindow;
 
-    private final String HEADPHONES;
-    private final String SPEAKERS;
-
     public void InitializeUI () {
         GetOutputDevices(); // update the UI list
         UpdateUI();
@@ -33,8 +30,6 @@ public class OutputControl {
 
     public OutputControl(ConsoleWindow consoleWindow) {
         this.consoleWindow = consoleWindow;
-        this.HEADPHONES = "H";
-        this.SPEAKERS = "S";
     }
 
     ProcessRunner processRunner = new ProcessRunner();
@@ -86,10 +81,10 @@ public class OutputControl {
         String output = GetDefaultOutputDevice();
 
         if(output.contains("Headphones")) {
-            consoleWindow.ChangeOutputDisplay(HEADPHONES);
+            consoleWindow.ChangeOutputDisplay("H");
         }
         else if (output.contains("Speakers")) {
-            consoleWindow.ChangeOutputDisplay(SPEAKERS);
+            consoleWindow.ChangeOutputDisplay("S");
         }
         else {
             consoleWindow.ChangeOutputDisplay("what is this output device");

@@ -16,7 +16,6 @@ public class CommandDispatcher {
 
     ConsoleWindow consoleWindow = null;
     VolumeControl volumeControl;
-    OutputControl outputControl;
     ScreenControl screenControl;
 
     ArrayList<Skill> skills = new ArrayList<Skill>();

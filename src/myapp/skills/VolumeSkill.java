@@ -1,13 +1,16 @@
 package myapp.skills;
 
 import myapp.core.NumberParser;
+import myapp.output.VolumeMonitor;
 import myapp.system.VolumeControl;
 
 public class VolumeSkill implements Skill{
 
     VolumeControl volumeControl;
+    VolumeMonitor volumeMonitor;
 
-    public VolumeSkill (VolumeControl volumeControl) {
+    public VolumeSkill (VolumeControl volumeControl, VolumeMonitor volumeMonitor) {
+        this.volumeMonitor = volumeMonitor;
         this.volumeControl = volumeControl;
     }
 
@@ -41,6 +44,7 @@ public class VolumeSkill implements Skill{
         if(finalNumber != -1) {
             volumeControl.SetVolume(finalNumber);
             output = "> Set the volume to " + finalNumber;
+            volumeMonitor.updateUI((float) finalNumber);
         }
         else 
         {
