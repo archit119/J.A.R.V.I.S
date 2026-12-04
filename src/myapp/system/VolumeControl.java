@@ -38,4 +38,24 @@ public class VolumeControl {
 
         return exitCode / 10;
     }
+
+    public void MuteSystem() {
+        List<String> commands = new ArrayList<String>();
+
+        commands.add("tools/nircmd.exe");
+        commands.add("mutesysvolume");
+        commands.add("1");
+
+        processRunner.BuildProcess(commands);
+    }
+
+    public void UnmuteSystem() {
+        List<String> commands = new ArrayList<String>();
+
+        commands.add("tools/nircmd.exe");
+        commands.add("mutesysvolume");
+        commands.add("0");
+
+        processRunner.BuildProcess(commands);
+    }
 }

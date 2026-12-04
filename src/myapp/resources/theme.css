@@ -1,0 +1,73 @@
+/* =========================================================
+   JARVIS theme: one file for all styling
+   Change colours here, everything else uses these names
+   ========================================================= */
+.root {
+    -jarvis-bg:           #141616;
+    -jarvis-fg:           #E6D8CC;
+    -jarvis-dim:          #7A7370;
+    -jarvis-accent:       #6FB3A8;
+    -jarvis-red:          #B23A3A;
+    -jarvis-line:         #4A4A4A;
+
+    /* accent with transparency, for the scrollbar */
+    -jarvis-accent-soft:  rgba(111, 179, 168, 0.35);
+    -jarvis-accent-hover: rgba(111, 179, 168, 0.7);
+}
+
+/* ---------- text elements ---------- */
+.title         { -fx-fill: -jarvis-fg; }
+.arc           { -fx-fill: -jarvis-accent; -fx-opacity: 0.8; }
+.icon          { -fx-fill: -jarvis-fg; -fx-opacity: 0.8; }
+.status        { -fx-fill: -jarvis-dim; }
+.status-active { -fx-fill: -jarvis-red; }
+
+/* ---------- the console text area ---------- */
+/* background of the control and all its inner layers (no grey bar) */
+.console,
+.console .content,
+.console .viewport,
+.console .scroll-pane {
+    -fx-background-color: -jarvis-bg;
+}
+
+.console {
+    -fx-control-inner-background: -jarvis-bg;   /* inside of the TextArea */
+    -fx-text-fill: -jarvis-fg;
+    -fx-background-insets: 0;
+    -fx-border-color: -jarvis-line;
+    -fx-focus-color: transparent;               /* no blue glow when focused */
+    -fx-faint-focus-color: transparent;
+}
+
+/* ---------- scrollbar: thin, no background, no arrows ---------- */
+.console .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 6;
+}
+.console .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.console .scroll-bar .thumb {
+    -fx-background-color: -jarvis-accent-soft;
+    -fx-background-radius: 3;
+}
+.console .scroll-bar .thumb:hover {
+    -fx-background-color: -jarvis-accent-hover;
+}
+.console .scroll-bar .increment-button,
+.console .scroll-bar .decrement-button,
+.console .scroll-bar .increment-arrow,
+.console .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+    -fx-shape: "";
+    -fx-background-color: transparent;
+}
+.console .corner {
+    -fx-background-color: transparent;
+}
+.panel {
+    -fx-background-color: -jarvis-bg;
+    -fx-border-color: -jarvis-line;
+}

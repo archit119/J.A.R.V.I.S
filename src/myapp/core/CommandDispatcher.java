@@ -89,6 +89,7 @@ public class CommandDispatcher {
                 if(skill.canHandle(cleanInput)) {
                     output = skill.handleInput(cleanInput);
                     commandHandeled = true;
+                    break;
                 }
             }
 

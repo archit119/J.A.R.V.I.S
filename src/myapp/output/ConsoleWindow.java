@@ -1,17 +1,21 @@
 package myapp.output;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.GroupLayout.Alignment;
 
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.TextArea;
 import javafx.scene.text.*;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
@@ -21,6 +25,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 public class ConsoleWindow extends Application {
+
+   AsciiArt asciiArt = new AsciiArt();
 
    // define your offsets here
    private double xOffset = 0;
@@ -48,10 +54,12 @@ public class ConsoleWindow extends Application {
       Text designText = InitializeDesign(resX);
       Text title = InitializeTitle(resX);
       Text status = InitalizeStatus(resX);
+      InitializeOutputDisplay(resX, outputArt);
+      InitializeVolumeDisplay(resX, volumeIcon);
       // ImageView arc = InitializeImage();
 
       Font loaded = Font.loadFont(
-      getClass().getResourceAsStream("/myapp/resources/fonts/console.ttf"), 18);
+            getClass().getResourceAsStream("/myapp/resources/fonts/JetBrainsMono-Bold.ttf"), 18);
 
       String family = (loaded != null) ? loaded.getFamily() : "Consolas";
       System.out.println("Using font: " + family);
@@ -59,19 +67,19 @@ public class ConsoleWindow extends Application {
       title.setFont(Font.font(family, 20));
       text.setFont(Font.font("Consolas", 14));
       status.setFont(Font.font(family, 15));
+      activeStatus.setFont(Font.font(family, 15));
+      applyStatus(null);
       designText.setFont(Font.font("Consolas", FontWeight.BOLD, 3));
+      centerArc();
 
-      primaryStage = SetScene(primaryStage, text, title, designText, status);
+      primaryStage = SetScene(primaryStage);
       instance = this;
    }
- 
-   Stage SetScene(Stage primaryStage, TextArea text, Text title, Text designText, Text status) {
+
+   Stage SetScene(Stage primaryStage) {
       primaryStage.initStyle(StageStyle.TRANSPARENT);
 
-      Pane root = new Pane(text, title, designText, status);
-
-      // radius makes the corners curved
-      root.setStyle("-fx-background-color: #000000; -fx-padding: 10; -fx-text-fill: white; -fx-background-radius: 0");
+      Pane root = new Pane(text, title, designText, status, activeStatus, headphoneBox, volumeBox);
 
       // capture initial click position relative to the scene
       root.setOnMousePressed(event -> {
@@ -86,8 +94,16 @@ public class ConsoleWindow extends Application {
       });
 
       Scene scene = new Scene(root, resX, resY);
+
+      root.getStyleClass().add("console");
+      text.getStyleClass().add("console");
+      title.getStyleClass().add("title");
+      designText.getStyleClass().add("arc");
+      status.getStyleClass().add("status");
+      activeStatus.getStyleClass().add("status-active");
+
       scene.setFill(Color.TRANSPARENT);
-      scene.getStylesheets().add(new java.io.File("src/myapp/resources/console.css").toURI().toString());
+      scene.getStylesheets().add(new java.io.File("src/myapp/resources/theme.css").toURI().toString());
       // scene.getStylesheets().add(getClass().getResource("/fontstyle.css").toExternalForm());
       primaryStage.setScene(scene);
 
@@ -108,17 +124,31 @@ public class ConsoleWindow extends Application {
       return primaryStage;
    }
 
-   TextArea t = new TextArea();
-   Text dt = new Text();
+   TextArea text = new TextArea();
+   TextArea outputDeviceDisplay = new TextArea();
+   Text designText = new Text();
    Text title = new Text();
    Text status = new Text();
+   Text activeStatus = new Text();
+
+   private static final double TEXT_X = 20;
+   private static final double TEXT_Y = 50;
+   private static final double TEXT_RIGHT_MARGIN = 250;
+   private static final double TEXT_BOTTOM_MARGIN = 20;
+
+   private void centerArc() {
+      double boxRight = resX - TEXT_RIGHT_MARGIN; // right edge of the text box (390)
+      double centerX = (boxRight + resX) / 2; // middle of the free space (515)
+      double artWidth = designText.getLayoutBounds().getWidth(); // measured width of the ASCII art
+      designText.setX(centerX - artWidth / 2);
+   }
 
    public Text InitializeTitle(double resX) {
       title.setText("JARVIS Ver. 1.0 \n");
 
       // title.setFont(Font.font("verdana", FontWeight.BOLD, FontPosture.REGULAR,
       // 10));
-      title.setFill(Color.WHITE);
+      // title.setFill(Color.WHITE);
 
       title.setWrappingWidth(resX);
 
@@ -133,60 +163,105 @@ public class ConsoleWindow extends Application {
    }
 
    public TextArea InitializeText(double resX) {
-      
-      t.getStyleClass().add("console");
-      // 1. Position and Margins
-      double xPos = 20;
-      double yPos = 50;
-      double rightMargin = 250;
-      double bottomMargin = 20;
 
-      t.setLayoutX(xPos);
-      t.setLayoutY(yPos);
+      text.getStyleClass().add("console");
+
+      text.setLayoutX(TEXT_X);
+      text.setLayoutY(TEXT_Y);
 
       // 2. Autosize to fit within resX and resY
-      t.setPrefWidth(resX - xPos - rightMargin);
-      t.setPrefHeight(resY - yPos - bottomMargin);
+      text.setPrefWidth(resX - TEXT_X - TEXT_RIGHT_MARGIN);
+      text.setPrefHeight(resY - TEXT_Y - TEXT_BOTTOM_MARGIN - 100);
 
       // 3. Text Wrapping & Styling (Black text, 2px line spacing, inner top padding)
-      t.setWrapText(true);
-      t.setStyle(
-            "-fx-text-fill: white;" +
-                  "-fx-line-spacing: 5px;" +
-                  "-fx-control-inner-background: black;" +
-                  "-fx-padding: 0px 0px 0px 0px;");
+      text.setWrapText(true);
 
-      t.setEditable(false);
-      t.setFocusTraversable(false);
+      text.setEditable(false);
+      text.setFocusTraversable(false);
 
-      return t;
+      return text;
    }
 
-   public void SetText(String text) {
+   public void SetText(String targetText) {
       // if (t.getText().equals("JARVIS Ver. 1.0 \n")) {
       // t.setText("JARVIS Ver. 1.0 \n" + text);
       // } else {
       // t.setText(t.getText() + "\n" + text);
       // }
-      Platform.runLater(() -> t.appendText(text + "\n"));
+      Platform.runLater(() -> text.appendText(targetText + "\n"));
    }
 
    public Text InitializeDesign(double resX) {
-      AsciiArt asciiArt = new AsciiArt();
-      dt.setText(asciiArt.asciiArt());
+      designText.setText(asciiArt.asciiArt());
 
-      dt.setFill(Color.CYAN);
+      designText.setTextAlignment(TextAlignment.LEFT);
 
-      dt.setWrappingWidth(resX);
+      designText.setX(450);
+      designText.setY(150);
 
-      dt.setTextAlignment(TextAlignment.LEFT);
+      designText.setLineSpacing(-0.4);
 
-      dt.setX(450);
-      dt.setY(150);
+      return designText;
+   }
 
-      dt.setLineSpacing(-0.4);
+   private static final double CONSOLE_HEIGHT = 190;
+   private static final double GAP = 10;
+   private final Text outputArt = new Text();
+   double consoleBottom = TEXT_Y + CONSOLE_HEIGHT;
+   private final double headphoneBoxWidth = resY - TEXT_BOTTOM_MARGIN - (consoleBottom + GAP);
+   StackPane headphoneBox;
+   StackPane volumeBox;
 
-      return dt;
+   public void InitializeOutputDisplay(double resX, Text display) {
+
+      headphoneBox = new StackPane(display);
+
+      // the art goes inside the box
+      headphoneBox.getStyleClass().add("panel");
+      headphoneBox.setStyle("-fx-background-color: transparent;");
+
+      double consoleBottom = TEXT_Y + CONSOLE_HEIGHT;
+      headphoneBox.setLayoutX(TEXT_X);
+      headphoneBox.setLayoutY(consoleBottom + GAP);
+      headphoneBox.setPrefSize(
+            headphoneBoxWidth,
+            headphoneBoxWidth);
+
+      headphoneBox.setAlignment(Pos.CENTER);
+
+      display.setFont(Font.font("Consolas", FontWeight.BOLD, 2));
+      display.setLineSpacing(-0.4);
+      display.getStyleClass().add("icon");
+   }
+
+   public void ChangeOutputDisplay(String art) {
+      Platform.runLater(() -> outputArt.setText(art));
+   }
+
+   private static final double GAPFROMVOLUME = 20;
+   Text volumeIcon = new Text(cleanArt(asciiArt.volumeIconArt()));
+   private final double VolumeIconOffset = 10;
+
+   public void InitializeVolumeDisplay(double resX, Text display) {
+
+      volumeBox = new StackPane(display);
+
+      // the art goes inside the box
+      volumeBox.getStyleClass().add("panel");
+      volumeBox.setStyle("-fx-background-color: transparent;");
+
+      volumeBox.setLayoutX(TEXT_X + headphoneBoxWidth + GAPFROMVOLUME);
+      volumeBox.setLayoutY(consoleBottom + GAP);
+      volumeBox.setPrefSize(
+            resX - TEXT_X - TEXT_RIGHT_MARGIN - headphoneBoxWidth - GAPFROMVOLUME,
+            headphoneBoxWidth);
+
+      volumeBox.setAlignment(Pos.CENTER_LEFT);
+      display.setTranslateX(VolumeIconOffset);
+
+      display.setFont(Font.font("Consolas", FontWeight.BOLD, 2));
+      display.setLineSpacing(-0.4);
+      display.getStyleClass().add("icon");
    }
 
    private static final double STATUS_X = 450;
@@ -194,10 +269,11 @@ public class ConsoleWindow extends Application {
    private static final String NO_MARKER = "  ";
 
    public Text InitalizeStatus(double resX) {
-      status.setFill(Color.WHITE);
-      status.setTextAlignment(TextAlignment.LEFT);
-      status.setY(35);
-      status.setLineSpacing(5);
+      for (Text node : new Text[] { status, activeStatus }) {
+         node.setTextAlignment(TextAlignment.LEFT);
+         node.setY(35);
+         node.setLineSpacing(5);
+      }
       return status;
    }
 
@@ -208,31 +284,63 @@ public class ConsoleWindow extends Application {
    }
 
    public void applyStatus(Status active) {
-      String text = (active == Status.STANDBY ? MARKER : NO_MARKER) + STANDBY + "\n" +
-            (active == Status.LISTENING ? MARKER : NO_MARKER) + LISTENING + "\n" +
-            (active == Status.ARMED ? MARKER : NO_MARKER) + ARMED;
-      status.setText(text);
+      Status[] order = { Status.STANDBY, Status.LISTENING, Status.ARMED };
+      String[] names = { STANDBY, LISTENING, ARMED };
 
+      StringBuilder labels = new StringBuilder(); // inactive lines
+      StringBuilder highlight = new StringBuilder(); // marker + active line
+
+      for (int i = 0; i < order.length; i++) {
+         boolean isActive = (order[i] == active);
+         labels.append(isActive ? "" : names[i]);
+         highlight.append(isActive ? MARKER + names[i] : "");
+
+         if (i < order.length - 1) { // newline between lines, not after the last one
+            labels.append("\n");
+            highlight.append("\n");
+         }
+      }
+
+      status.setText(labels.toString());
+      activeStatus.setText(highlight.toString());
+
+      // labels start at STATUS_X; the active line starts one marker-width earlier, so
+      // "+ " sits in front
       Text measure = new Text(MARKER);
-      measure.setFont(status.getFont());
-      status.setX(STATUS_X - measure.getLayoutBounds().getWidth());
+      measure.setFont(activeStatus.getFont());
+      status.setX(STATUS_X);
+      activeStatus.setX(STATUS_X - measure.getLayoutBounds().getWidth());
    }
 
-   // public ImageView InitializeImage() {
-   // Image arc = new Image("my/resources/arc.png", 100, 150, false, false);
-   // ImageView imageView = new ImageView(arc);
+   private static String cleanArt(String art) {
+      List<String> lines = new ArrayList<>(Arrays.asList(art.split("\n")));
 
-   // // Setting the position of the image
-   // imageView.setX(50);
-   // imageView.setY(25);
+      lines.replaceAll(String::stripTrailing);
 
-   // // setting the fit height and width of the image view
-   // imageView.setFitHeight(455);
-   // imageView.setFitWidth(500);
+      while (!lines.isEmpty() && lines.get(0).isBlank())
+         lines.remove(0);
+      while (!lines.isEmpty() && lines.get(lines.size() - 1).isBlank())
+         lines.remove(lines.size() - 1);
 
-   // // Setting the preserve ratio of the image view
-   // imageView.setPreserveRatio(true);
+      int minIndent = Integer.MAX_VALUE;
+      for (String line : lines) {
+         if (line.isBlank())
+            continue;
+         int indent = line.length() - line.stripLeading().length();
+         minIndent = Math.min(minIndent, indent);
+      }
 
-   // return imageView;
-   // }
+      final int cut = (minIndent == Integer.MAX_VALUE) ? 0 : minIndent;
+      lines.replaceAll(line -> line.length() >= cut ? line.substring(cut) : "");
+
+      return String.join("\n", lines);
+   }
+
+   public String getHeadphones() {
+      return cleanArt(asciiArt.headphoneArt());
+   }
+
+   public String getSpeakers() {
+      return cleanArt(asciiArt.speakerArt());
+   }
 }

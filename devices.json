@@ -5,6 +5,7 @@
 "Type":"Device",
 "Direction":"Render",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Device\\Headphones\\Render"
 }
 ,
@@ -13,7 +14,17 @@
 "Type":"Device",
 "Direction":"Render",
 "Device Name":"Realtek(R) Audio",
+"Default":"Render",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Device\\Speakers\\Render"
+}
+,
+{
+"Name":"DARK SOULS™ III",
+"Type":"Application",
+"Direction":"Render",
+"Device Name":"Realtek(R) Audio",
+"Default":"",
+"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\DARK SOULS™ III"
 }
 ,
 {
@@ -21,6 +32,7 @@
 "Type":"Application",
 "Direction":"Render",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Application\\OpenJDK Platform 25.0.4.1"
 }
 ,
@@ -29,15 +41,8 @@
 "Type":"Application",
 "Direction":"Render",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Steam Client WebHelper"
-}
-,
-{
-"Name":"Spotify",
-"Type":"Application",
-"Direction":"Render",
-"Device Name":"Realtek(R) Audio",
-"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Spotify"
 }
 ,
 {
@@ -45,15 +50,26 @@
 "Type":"Application",
 "Direction":"Render",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Steam"
 }
 ,
 {
-"Name":"Google Chrome",
+"Name":"Copilot",
 "Type":"Application",
 "Direction":"Render",
 "Device Name":"Realtek(R) Audio",
-"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Google Chrome"
+"Default":"",
+"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Copilot"
+}
+,
+{
+"Name":"Spotify",
+"Type":"Application",
+"Direction":"Render",
+"Device Name":"Realtek(R) Audio",
+"Default":"",
+"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Spotify"
 }
 ,
 {
@@ -61,7 +77,71 @@
 "Type":"Application",
 "Direction":"Render",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Application\\System Sounds"
+}
+,
+{
+"Name":"Zen",
+"Type":"Application",
+"Direction":"Render",
+"Device Name":"Realtek(R) Audio",
+"Default":"",
+"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Zen"
+}
+,
+{
+"Name":"System Sounds",
+"Type":"Application",
+"Direction":"Render",
+"Device Name":"NVIDIA High Definition Audio",
+"Default":"",
+"Command-Line Friendly ID":"NVIDIA High Definition Audio\\Application\\System Sounds"
+}
+,
+{
+"Name":"DARK SOULS™ III",
+"Type":"Application",
+"Direction":"Render",
+"Device Name":"Realtek(R) Audio",
+"Default":"",
+"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\DARK SOULS™ III"
+}
+,
+{
+"Name":"Zen",
+"Type":"Application",
+"Direction":"Render",
+"Device Name":"Realtek(R) Audio",
+"Default":"",
+"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Zen"
+}
+,
+{
+"Name":"System Sounds",
+"Type":"Application",
+"Direction":"Render",
+"Device Name":"Realtek(R) Audio",
+"Default":"",
+"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\System Sounds"
+}
+,
+{
+"Name":"Steam",
+"Type":"Application",
+"Direction":"Render",
+"Device Name":"Realtek(R) Audio",
+"Default":"",
+"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Steam"
+}
+,
+{
+"Name":"Spotify",
+"Type":"Application",
+"Direction":"Render",
+"Device Name":"Realtek(R) Audio",
+"Default":"",
+"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Spotify"
 }
 ,
 {
@@ -69,71 +149,17 @@
 "Type":"Application",
 "Direction":"Render",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Application\\OpenJDK Platform 25.0.4.1"
 }
 ,
 {
-"Name":"Google Chrome",
+"Name":"Unreal Engine",
 "Type":"Application",
 "Direction":"Render",
 "Device Name":"Realtek(R) Audio",
-"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Google Chrome"
-}
-,
-{
-"Name":"System Sounds",
-"Type":"Application",
-"Direction":"Render",
-"Device Name":"NVIDIA High Definition Audio",
-"Command-Line Friendly ID":"NVIDIA High Definition Audio\\Application\\System Sounds"
-}
-,
-{
-"Name":"Steam",
-"Type":"Application",
-"Direction":"Render",
-"Device Name":"NVIDIA High Definition Audio",
-"Command-Line Friendly ID":"NVIDIA High Definition Audio\\Application\\Steam"
-}
-,
-{
-"Name":"Spotify",
-"Type":"Application",
-"Direction":"Render",
-"Device Name":"NVIDIA High Definition Audio",
-"Command-Line Friendly ID":"NVIDIA High Definition Audio\\Application\\Spotify"
-}
-,
-{
-"Name":"Google Chrome",
-"Type":"Application",
-"Direction":"Render",
-"Device Name":"NVIDIA High Definition Audio",
-"Command-Line Friendly ID":"NVIDIA High Definition Audio\\Application\\Google Chrome"
-}
-,
-{
-"Name":"System Sounds",
-"Type":"Application",
-"Direction":"Render",
-"Device Name":"Realtek(R) Audio",
-"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\System Sounds"
-}
-,
-{
-"Name":"Steam",
-"Type":"Application",
-"Direction":"Render",
-"Device Name":"Realtek(R) Audio",
-"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Steam"
-}
-,
-{
-"Name":"Spotify",
-"Type":"Application",
-"Direction":"Render",
-"Device Name":"Realtek(R) Audio",
-"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Spotify"
+"Default":"",
+"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Unreal Engine"
 }
 ,
 {
@@ -141,6 +167,7 @@
 "Type":"Subunit",
 "Direction":"Capture",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Subunit\\Microphone"
 }
 ,
@@ -149,6 +176,7 @@
 "Type":"Subunit",
 "Direction":"Capture",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Subunit\\Microphone Boost"
 }
 ,
@@ -157,6 +185,7 @@
 "Type":"Subunit",
 "Direction":"Capture",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Subunit\\Microphone"
 }
 ,
@@ -165,6 +194,7 @@
 "Type":"Subunit",
 "Direction":"Capture",
 "Device Name":"USBAudio1.0",
+"Default":"",
 "Command-Line Friendly ID":"USBAudio1.0\\Subunit\\Capture"
 }
 ,
@@ -173,6 +203,7 @@
 "Type":"Device",
 "Direction":"Capture",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Device\\Microphone Headphones\\Capture"
 }
 ,
@@ -181,6 +212,7 @@
 "Type":"Device",
 "Direction":"Capture",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Device\\Microphone Array\\Capture"
 }
 ,
@@ -189,23 +221,17 @@
 "Type":"Device",
 "Direction":"Capture",
 "Device Name":"USBAudio1.0",
+"Default":"Capture",
 "Command-Line Friendly ID":"USBAudio1.0\\Device\\Microphone\\Capture"
 }
 ,
 {
-"Name":"Python",
+"Name":"Zen",
 "Type":"Application",
 "Direction":"Capture",
 "Device Name":"USBAudio1.0",
-"Command-Line Friendly ID":"USBAudio1.0\\Application\\Python"
-}
-,
-{
-"Name":"Microsoft® Windows® Operating System",
-"Type":"Application",
-"Direction":"Capture",
-"Device Name":"USBAudio1.0",
-"Command-Line Friendly ID":"USBAudio1.0\\Application\\Microsoft® Windows® Operating System"
+"Default":"",
+"Command-Line Friendly ID":"USBAudio1.0\\Application\\Zen"
 }
 ,
 {
@@ -213,6 +239,7 @@
 "Type":"Application",
 "Direction":"Capture",
 "Device Name":"USBAudio1.0",
+"Default":"",
 "Command-Line Friendly ID":"USBAudio1.0\\Application\\System Sounds"
 }
 ,
@@ -221,15 +248,8 @@
 "Type":"Application",
 "Direction":"Capture",
 "Device Name":"USBAudio1.0",
+"Default":"",
 "Command-Line Friendly ID":"USBAudio1.0\\Application\\Steam"
-}
-,
-{
-"Name":"Google Chrome",
-"Type":"Application",
-"Direction":"Capture",
-"Device Name":"USBAudio1.0",
-"Command-Line Friendly ID":"USBAudio1.0\\Application\\Google Chrome"
 }
 ,
 {
@@ -237,7 +257,17 @@
 "Type":"Application",
 "Direction":"Capture",
 "Device Name":"USBAudio1.0",
+"Default":"",
 "Command-Line Friendly ID":"USBAudio1.0\\Application\\OpenJDK Platform 25.0.4.1"
+}
+,
+{
+"Name":"Python",
+"Type":"Application",
+"Direction":"Capture",
+"Device Name":"USBAudio1.0",
+"Default":"",
+"Command-Line Friendly ID":"USBAudio1.0\\Application\\Python"
 }
 ,
 {
@@ -245,15 +275,8 @@
 "Type":"Application",
 "Direction":"Capture",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Application\\System Sounds"
-}
-,
-{
-"Name":"Google Chrome",
-"Type":"Application",
-"Direction":"Capture",
-"Device Name":"Realtek(R) Audio",
-"Command-Line Friendly ID":"Realtek(R) Audio\\Application\\Google Chrome"
 }
 ,
 {
@@ -261,6 +284,7 @@
 "Type":"Application",
 "Direction":"Capture",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Application\\OpenJDK Platform 25.0.4.1"
 }
 ,
@@ -269,6 +293,7 @@
 "Type":"Application",
 "Direction":"Capture",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Application\\System Sounds"
 }
 ,
@@ -277,6 +302,7 @@
 "Type":"Application",
 "Direction":"Capture",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Application\\System Sounds"
 }
 ,
@@ -285,6 +311,7 @@
 "Type":"Application",
 "Direction":"Capture",
 "Device Name":"Realtek(R) Audio",
+"Default":"",
 "Command-Line Friendly ID":"Realtek(R) Audio\\Application\\OpenJDK Platform 25.0.4.1"
 }
 

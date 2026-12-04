@@ -13,7 +13,7 @@ public class OutputSkill implements Skill{
 
     @Override 
     public boolean canHandle(String input) {
-        if(input.contains("change")) return true;
+        if(input.contains("change") && input.contains("output")) return true;
         return false;
     }
 

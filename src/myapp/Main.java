@@ -7,6 +7,7 @@ import myapp.core.ClapListener;
 import myapp.core.CommandDispatcher;
 import myapp.core.ModelInitializer;
 import myapp.output.ConsoleWindow;
+import myapp.skills.MuteUnmuteSkill;
 import myapp.skills.OutputSkill;
 import myapp.skills.Skill;
 import myapp.skills.VolumeSkill;
@@ -29,15 +30,20 @@ public class Main {
         ConsoleWindow console = ConsoleWindow.getInstance();
         console.SetStatus(Status.LISTENING);
 
-        OutputControl outputControl = new OutputControl();
+        OutputControl outputControl = new OutputControl(console);
         VolumeControl volumeControl = new VolumeControl();
         ScreenControl screenControl = new ScreenControl();
+
+        outputControl.GetDefaultOutputDevice();
+        outputControl.InitializeUI();
 
         // all skills here
         VolumeSkill volumeSkill = new VolumeSkill(volumeControl);
         OutputSkill outputSkill = new OutputSkill(outputControl);
+        MuteUnmuteSkill muteUnmuteSkill = new MuteUnmuteSkill(volumeControl);
         // the idea is to loop through all the skills in the list and call canHandle, and if that returns true call handle
         ArrayList<Skill> skills = new ArrayList<Skill>();
+        skills.add(muteUnmuteSkill);
         skills.add(volumeSkill);
         skills.add(outputSkill);
 

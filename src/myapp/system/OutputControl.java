@@ -16,10 +16,29 @@ import com.google.gson.stream.JsonReader;
 
 import myapp.windows.ProcessRunner;
 
+import javafx.scene.text.*;
+import myapp.output.*;
+
 public class OutputControl {
 
+    ConsoleWindow consoleWindow;
+
+    private final String HEADPHONES;
+    private final String SPEAKERS;
+
+    public void InitializeUI () {
+        GetOutputDevices(); // update the UI list
+        UpdateUI();
+    }
+
+    public OutputControl(ConsoleWindow consoleWindow) {
+        this.consoleWindow = consoleWindow;
+        this.HEADPHONES = consoleWindow.getHeadphones();
+        this.SPEAKERS = consoleWindow.getSpeakers();
+    }
+
     ProcessRunner processRunner = new ProcessRunner();
-    
+
     public void ChangeOutput(String outputDevice)
     {
         List<String> commands = new ArrayList<String>();
@@ -29,6 +48,52 @@ public class OutputControl {
         commands.add(outputDevice);
 
         processRunner.BuildProcess(commands);
+    }
+
+    public String GetDefaultOutputDevice() {
+
+        String defaultOutputDevice = "";
+
+        try {
+            Reader reader = new FileReader("devices.json");
+            JsonArray devices = JsonParser.parseReader(reader).getAsJsonArray();
+
+            // now loop through the json objects
+            for (JsonElement deviceElement : devices) {
+                JsonObject device = deviceElement.getAsJsonObject();
+
+                String name = device.get("Command-Line Friendly ID").getAsString();
+                String type = device.get("Type").getAsString();
+                String default_ = device.get("Default").getAsString();
+                String direction = device.get("Direction").getAsString();
+
+                if(type.equals("Device") && direction.equals("Render") && default_.equals("Render")) {
+                    defaultOutputDevice = name;
+                }
+            }
+
+            System.out.println(defaultOutputDevice); // debug statment
+
+        } 
+        catch (JsonSyntaxException | FileNotFoundException e) {
+            System.out.println("Probably default problem");
+        }
+
+        return defaultOutputDevice;
+    }
+
+    public void UpdateUI() {
+        String output = GetDefaultOutputDevice();
+
+        if(output.contains("Headphones")) {
+            consoleWindow.ChangeOutputDisplay(HEADPHONES);
+        }
+        else if (output.contains("Speakers")) {
+            consoleWindow.ChangeOutputDisplay(SPEAKERS);
+        }
+        else {
+            consoleWindow.ChangeOutputDisplay("what is this output device");
+        }
     }
 
     // TODO: only supports toggling between 2 output devices.
@@ -73,7 +138,13 @@ public class OutputControl {
         commands.add(outputDevices.get(0));
         commands.add(outputDevices.get(1));
 
-        processRunner.BuildProcess(commands);
+        Process process = processRunner.BuildProcess(commands);
+        try {
+            process.waitFor();
+            InitializeUI();
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
     }
 
     public void GetOutputDevices() {
@@ -87,7 +158,7 @@ public class OutputControl {
         commands.add("/sjson");
         commands.add("devices.json");
         commands.add("/Columns");
-        commands.add("Name, Type, Direction, Device Name, Command-Line Friendly ID");
+        commands.add("Name, Type, Direction, Device Name, Default, Command-Line Friendly ID");
 
         Process process = processRunner.BuildProcess(commands);
         try {
