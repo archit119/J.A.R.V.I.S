@@ -3,17 +3,12 @@ package myapp.output;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import javax.swing.GroupLayout.Alignment;
-
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.TextArea;
 import javafx.scene.text.*;
-import javafx.scene.layout.Border;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -21,8 +16,6 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import myapp.core.Status;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 
 public class ConsoleWindow extends Application {
 
@@ -32,11 +25,8 @@ public class ConsoleWindow extends Application {
    private double xOffset = 0;
    private double yOffset = 0;
 
-   private double resX = 640;
-   private double resY = 360;
-
-   private double textOffsetX = 180;
-   private double textOffsetY = 180;
+   private final double resX = 640;
+   private final double resY = 360;
 
    String STANDBY = "Standing By";
    String LISTENING = "Listening";
@@ -53,7 +43,7 @@ public class ConsoleWindow extends Application {
       TextArea text = InitializeText(resX);
       Text designText = InitializeDesign(resX);
       Text title = InitializeTitle(resX);
-      Text status = InitalizeStatus(resX);
+      Text status = InitializeStatus(resX);
       InitializeOutputDisplay(resX, outputArt);
       InitializeVolumeDisplay(resX, volumeIcon);
       // ImageView arc = InitializeImage();
@@ -79,19 +69,7 @@ public class ConsoleWindow extends Application {
    Stage SetScene(Stage primaryStage) {
       primaryStage.initStyle(StageStyle.TRANSPARENT);
 
-      Pane root = new Pane(text, title, designText, status, activeStatus, headphoneBox, volumeBox);
-
-      // capture initial click position relative to the scene
-      root.setOnMousePressed(event -> {
-         xOffset = event.getSceneX();
-         yOffset = event.getSceneY();
-      });
-
-      // move the stage based on screen coordinates minus the initial offset
-      root.setOnMouseDragged(event -> {
-         primaryStage.setX(event.getScreenX() - xOffset);
-         primaryStage.setY(event.getScreenY() - yOffset);
-      });
+      Pane root = createRoot(primaryStage);
 
       Scene scene = new Scene(root, resX, resY);
 
@@ -122,6 +100,23 @@ public class ConsoleWindow extends Application {
       primaryStage.setAlwaysOnTop(true);
 
       return primaryStage;
+   }
+
+   private Pane createRoot(Stage primaryStage) {
+      Pane root = new Pane(text, title, designText, status, activeStatus, headphoneBox, volumeBox);
+
+      // capture initial click position relative to the scene
+      root.setOnMousePressed(event -> {
+         xOffset = event.getSceneX();
+         yOffset = event.getSceneY();
+      });
+
+      // move the stage based on screen coordinates minus the initial offset
+      root.setOnMouseDragged(event -> {
+         primaryStage.setX(event.getScreenX() - xOffset);
+         primaryStage.setY(event.getScreenY() - yOffset);
+      });
+      return root;
    }
 
    TextArea text = new TextArea();
@@ -214,20 +209,8 @@ public class ConsoleWindow extends Application {
 
    public void InitializeOutputDisplay(double resX, Text display) {
 
-      headphoneBox = new StackPane(display);
-
-      // the art goes inside the box
-      headphoneBox.getStyleClass().add("panel");
-      headphoneBox.setStyle("-fx-background-color: transparent;");
-
-      double consoleBottom = TEXT_Y + CONSOLE_HEIGHT;
-      headphoneBox.setLayoutX(TEXT_X);
-      headphoneBox.setLayoutY(consoleBottom + GAP);
-      headphoneBox.setPrefSize(
-            headphoneBoxWidth,
-            headphoneBoxWidth);
-
-      headphoneBox.setAlignment(Pos.CENTER);
+      display.setX(TEXT_X);
+      display.setY(consoleBottom);
 
       display.setFont(Font.font("Consolas", FontWeight.BOLD, 2));
       display.setLineSpacing(-0.4);
@@ -268,7 +251,7 @@ public class ConsoleWindow extends Application {
    private static final String MARKER = "+ ";
    private static final String NO_MARKER = "  ";
 
-   public Text InitalizeStatus(double resX) {
+   public Text InitializeStatus(double resX) {
       for (Text node : new Text[] { status, activeStatus }) {
          node.setTextAlignment(TextAlignment.LEFT);
          node.setY(35);
@@ -317,10 +300,10 @@ public class ConsoleWindow extends Application {
 
       lines.replaceAll(String::stripTrailing);
 
-      while (!lines.isEmpty() && lines.get(0).isBlank())
-         lines.remove(0);
-      while (!lines.isEmpty() && lines.get(lines.size() - 1).isBlank())
-         lines.remove(lines.size() - 1);
+      while (!lines.isEmpty() && lines.getFirst().isBlank())
+         lines.removeFirst();
+      while (!lines.isEmpty() && lines.getLast().isBlank())
+         lines.removeLast();
 
       int minIndent = Integer.MAX_VALUE;
       for (String line : lines) {
@@ -334,13 +317,5 @@ public class ConsoleWindow extends Application {
       lines.replaceAll(line -> line.length() >= cut ? line.substring(cut) : "");
 
       return String.join("\n", lines);
-   }
-
-   public String getHeadphones() {
-      return cleanArt(asciiArt.headphoneArt());
-   }
-
-   public String getSpeakers() {
-      return cleanArt(asciiArt.speakerArt());
    }
 }

@@ -33,8 +33,8 @@ public class OutputControl {
 
     public OutputControl(ConsoleWindow consoleWindow) {
         this.consoleWindow = consoleWindow;
-        this.HEADPHONES = consoleWindow.getHeadphones();
-        this.SPEAKERS = consoleWindow.getSpeakers();
+        this.HEADPHONES = "H";
+        this.SPEAKERS = "S";
     }
 
     ProcessRunner processRunner = new ProcessRunner();
